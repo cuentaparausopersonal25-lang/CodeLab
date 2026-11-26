@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeLab | Tu laboratorio de programación</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">&lt;/&gt;</span> Code<span>Lab</span></a>
+  <div class="top-actions">
+    <span class="status"><i></i> Entorno listo</span>
+    <button class="btn subtle" id="saveBtn">Guardar proyecto</button>
+    <button class="btn primary" id="runBtn">▶ Ejecutar</button>
+  </div>
+</header>
+<main class="shell">
+  <section class="welcome">
+    <div><p class="eyebrow">TU ESPACIO DE CREACIÓN</p><h1>Convertí tus ideas en <span>código.</span></h1>
+    <p class="sub">Experimentá, aprendé y construí proyectos web desde un solo lugar.</p></div>
+    <div class="welcome-chip">⚡ Playground online</div>
+  </section>
+
+  <section class="toolbar">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="web">🌐 Web (HTML/CSS/JS)</button>
+      <button class="tab" data-tab="python">🐍 Python</button>
+    </div>
+    <div class="project-actions">
+      <input id="projectName" value="Mi primer proyecto" aria-label="Nombre del proyecto">
+      <select id="savedProjects" aria-label="Proyectos guardados"><option value="">Abrir proyecto...</option></select>
+      <button class="btn subtle small" id="openBtn">Abrir</button>
+      <button class="btn danger small" id="deleteBtn">Borrar</button>
+    </div>
+  </section>
+
+  <section id="webPanel" class="workspace">
+    <div class="editors">
+      <div class="editor-card"><div class="editor-head"><span><b class="dot orange"></b> HTML</span><small>index.html</small></div><div id="htmlEditor" class="editor"></div></div>
+      <div class="editor-card"><div class="editor-head"><span><b class="dot blue"></b> CSS</span><small>style.css</small></div><div id="cssEditor" class="editor"></div></div>
+      <div class="editor-card"><div class="editor-head"><span><b class="dot yellow"></b> JavaScript</span><small>script.js</small></div><div id="jsEditor" class="editor"></div></div>
+    </div>
+    <div class="preview-card">
+      <div class="editor-head"><span>◉ Vista previa</span><button class="icon-btn" id="refreshBtn" title="Actualizar">↻</button></div>
+      <iframe id="preview" title="Vista previa de tu página" sandbox="allow-scripts"></iframe>
+    </div>
+  </section>
+
+  <section id="pythonPanel" class="python-panel hidden">
+    <div class="editor-card python-editor"><div class="editor-head"><span>🐍 Python</span><small>main.py · Pyodide</small></div><div id="pythonEditor" class="editor"></div></div>
+    <div class="console-card"><div class="editor-head"><span>Terminal / Resultado</span><button class="icon-btn" id="clearConsole">Limpiar</button></div><pre id="pythonOutput">Presioná “Ejecutar Python” para comenzar.</pre><button class="btn primary" id="runPythonBtn">▶ Ejecutar Python</button></div>
+  </section>
+
+  <section class="tips"><div class="tip-icon">💡</div><div><b>Consejo de CodeLab</b><p>Probá cambiar el título en HTML, modificar el color en CSS y agregar una interacción con JavaScript. ¡Ejecutá para ver el resultado!</p></div></section>
+  <footer>CodeLab · Aprendé creando <span>Hecho para experimentar ✦</span></footer>
+</main>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>
